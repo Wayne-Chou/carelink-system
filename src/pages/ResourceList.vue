@@ -8,6 +8,9 @@
       </div>
       <div class="header-right">
         <button v-if="canOpen('/admin/cases')" class="add-btn" @click="$router.push('/admin/cases')">👤 個人端</button>
+        <button v-if="canOpen('/admin/resources/import')" class="add-btn" data-tour="list-import" @click="$router.push('/admin/resources/import')">
+          <i class="fa-solid fa-file-import" aria-hidden="true"></i> 匯入資源
+        </button>
         <button v-if="canOpen('/admin/resources/new')" class="add-btn" data-tour="list-new" @click="$router.push('/admin/resources/new')">＋ 新增</button>
       </div>
     </div>

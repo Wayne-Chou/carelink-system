@@ -44,6 +44,8 @@ export const ROUTES = [
   { name: "list", path: "/admin/resources", page: "ResourceList", area: "admin" },
   { name: "form", path: "/admin/resources/new", page: "ResourceForm", area: "admin" },
   { name: "success", path: "/admin/resources/created", page: "SuccessView", area: "admin" },
+  // Excel 匯入資源（doc/specs/resource-import.md）：靜態網址優先於 /admin/resources/:id
+  { name: "resource-import", path: "/admin/resources/import", page: "ResourceImport", area: "admin" },
   // 資源詳細頁（後台）：系統管理員、資源管理員可編輯；其他角色唯讀，資源點只限自己綁定的資源
   { name: "resource-detail", path: "/admin/resources/:id", page: "ResourceDetail", area: "admin" },
   { name: "form-edit", path: "/admin/resources/:id/edit", page: "ResourceForm", area: "admin" },

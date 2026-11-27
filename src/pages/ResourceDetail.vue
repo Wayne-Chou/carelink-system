@@ -469,7 +469,8 @@
                   <strong>{{ formatDateTime(entry.at) || "時間不明" }}</strong>
                   <span>{{ entry.actorText }}</span>
                 </p>
-                <table class="change-table">
+                <p v-if="entry.note" class="change-note">{{ entry.note }}</p>
+                <table v-if="entry.changes.length" class="change-table">
                   <thead>
                     <tr>
                       <th scope="col">欄位</th>
@@ -733,6 +734,8 @@ const changeLogEntries = computed(() =>
     actorText: entry.actor?.name
       ? `${entry.actor.name}${entry.actor.role ? `（${getRoleLabel(entry.actor.role) || entry.actor.role}）` : ""}`
       : "修改者不明",
+    // 沒有欄位變更的紀錄（例：由 Excel 匯入建立）只顯示說明
+    note: entry.note ?? "",
     changes: (entry.changes ?? []).map((c) => ({
       field: c.field,
       label: fieldLabel(c.field),
@@ -1415,6 +1418,12 @@ const changeLogEntries = computed(() =>
   font-size: 13px;
   color: #6d4c41;
 }
+.change-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #5d4037;
+}
+
 .change-table {
   width: 100%;
   border-collapse: collapse;

@@ -234,6 +234,31 @@ export function createResource(data = {}) {
   return resource;
 }
 
+/**
+ * 一次新增多筆（Excel 匯入）：資源編碼依序產生，整批只寫入一次
+ * options.note：修改紀錄的說明（例：由 Excel 匯入建立），與操作者 options.actor 一起記一筆，沒有欄位變更
+ * @returns {object[]} 建立的資源（順序與傳入相同）
+ */
+export function createResources(list = [], { actor = null, note = "" } = {}) {
+  const now = nowDateTime();
+  const resources = getAllResources();
+  const created = list.map((data) => {
+    const resource = applyRules({
+      ...mergeWithDefaults(data),
+      id: generateId(),
+      code: getNextResourceCode(resources),
+      createdAt: now,
+      updatedAt: now,
+      changeLog: note ? [{ at: now, actor: { name: actor?.name ?? "", role: actor?.role ?? "" }, note, changes: [] }] : [],
+    });
+    if (!resource.nextVerifyAt) resource.nextVerifyAt = calcNextVerifyAt(resource);
+    resources.push(resource);
+    return resource;
+  });
+  writeAll(resources);
+  return created;
+}
+
 // ── 修改紀錄 ──────────────────────────────────────────────
 
 // 比對用的值：null、undefined、空字串視為相同；物件的空值欄位不列入、key 依字母排序

@@ -281,6 +281,7 @@ export const PAGE_TOURS = {
   ],
   list: [
     { target: "list-new", title: "＋ 新增", text: "新增一筆社區資源。" },
+    { target: "list-import", title: "匯入資源", text: "多據點的機構可以用 Excel 一次新增多筆資源，按這裡下載範本並上傳。" },
     { target: "list-tabs", title: "搜尋與狀態分頁", text: "用編碼、名稱、單位、行政區或需求標籤搜尋，依狀態分頁。" },
     { target: "list-card", title: "資源卡片", text: "狀態、風險燈號、合作狀態，以及是否顯示在探索頁。" },
     {
@@ -312,6 +313,13 @@ export const PAGE_TOURS = {
     },
     { target: "form-risk", title: "安全與風險評級", text: "整體風險依五項判斷條件自動計算。", roles: RESOURCE_ADMINS },
     { target: "form-submit", title: "儲存變更", text: "儲存後直接生效，並留下修改紀錄。" },
+  ],
+  "resource-import": [
+    { target: "import-download", title: "下載範本", text: "按「下載匯入範本」取得 Excel，一欄一筆資源；「下載填寫範例」只供參考。" },
+    { target: "import-upload", title: "上傳檔案", text: "上傳填好的 .xlsx 檔，系統會先檢查，不會馬上建立資源。" },
+    { target: "import-preview", title: "預覽檢查", text: "每筆顯示檢查結果，按「展開」看哪個欄位要怎麼改；有錯誤的不能匯入。" },
+    { target: "import-confirm", title: "確認匯入", text: "可能重複的預設不勾選，確認後再按這裡建立資源。" },
+    { target: "import-result", title: "匯入結果", text: "列出成功與跳過的資源；合作尚未確認，補齊驗證與風險評級後才會推薦。" },
   ],
   success: [
     { target: "success-status", title: "曝光狀態", text: "這筆資源會不會出現在探索頁；不會時列出原因。" },

@@ -16,6 +16,7 @@ export const ROUTE_ACCESS = {
   form: auth("resource.manage"),
   "form-edit": auth(null, "resourceEdit"),
   success: auth("resource.manage"),
+  "resource-import": auth("resource.manage"),
   "resource-detail": auth("resource.view", "resource"),
   "resource-dashboard": auth("resource.dashboard"),
   cases: auth("case.manage"),

@@ -168,10 +168,11 @@ describe("審核", () => {
     assert.equal(m.subject, "【CareLink】帳號已開通，請設定密碼");
     assert.equal(m.links[0].label, "設定密碼");
     assert.match(m.links[0].path, /^\/reset-password\?token=/);
-    assert.equal(svc.checkResetToken(tokenIn(m)).purpose, "setup");
+    // 連結以審核時間起算 7 天，檢查時用同一天的時間（不受執行測試的日期影響）
+    assert.equal(svc.checkResetToken(tokenIn(m), { now: at("10:05") }).purpose, "setup");
 
     assert.deepEqual(auth.login({ email: "li@example.com", password: PASSWORD }), FAILED, "設定密碼前不能登入，也不透露狀態");
-    assert.equal(setPasswordFromMail("li@example.com").ok, true);
+    assert.equal(svc.resetPassword(tokenIn(m), PASSWORD, PASSWORD, { now: at("10:05") }).ok, true);
     assert.equal(auth.login({ email: "li@example.com", password: PASSWORD }).ok, true);
     assert.equal(auth.getCurrentUser().readerType, "nurse");
   });
@@ -486,7 +487,7 @@ describe("重新寄送設定密碼信", () => {
     assert.equal(last.actor.email, ADMIN.email);
     assert.ok(last.at);
     assert.equal(accountById(account.id).status, "active");
-    assert.equal(svc.resetPassword(newToken, PASSWORD, PASSWORD).ok, true);
+    assert.equal(svc.resetPassword(newToken, PASSWORD, PASSWORD, { now: at("09:05") }).ok, true);
     assert.equal(auth.login({ email: "re@example.com", password: PASSWORD }).ok, true);
   });
 

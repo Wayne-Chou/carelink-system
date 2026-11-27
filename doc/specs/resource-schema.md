@@ -14,6 +14,8 @@ Oct 5, 2026 · @hank
 - 「其他」選項另以 xxxOther 文字欄位補充。
 - 本版為瀏覽器儲存的原型（目前為 sessionStorage，關閉分頁後清除，見 src/services/storage.js），請只使用假資料。
 
+多筆資源（例如多據點的機構）也可以在資源管理頁用「匯入資源」以 Excel 一次新增，範本格式與檢查規則見 [doc/specs/resource-import.md](resource-import.md)。
+
 ## 一、管理欄位
 
 記錄資源的身分、驗證與營運狀態，由後台維護，民眾端不顯示驗證資訊。
